@@ -1,0 +1,15 @@
+﻿CraftFX 免安装版使用说明
+
+1. 解压整个文件夹，不要单独移动 CraftFX.exe。
+2. 双击 CraftFX.exe 启动（需要 Windows 10/11 与 WebView2 运行时）。
+3. 同目录必须保留 version-groups.json、templates、ir，否则无法生成工程。
+4. 首次启动默认跟随系统语言，可在左侧「设置」中切换中文 / English。
+5. 生成的工程位于你选择的输出目录。
+
+CraftFX Portable
+
+1. Extract the whole folder; do not move CraftFX.exe alone.
+2. Run CraftFX.exe (Windows 10/11 with WebView2 runtime).
+3. Keep version-groups.json, templates and ir next to the executable.
+4. The language follows the system on first launch; switch it in Settings.
+5. Generated projects are written to the directory you select.

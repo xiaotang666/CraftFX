@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05",
+  "source": "https://github.com/xiaotang666/CraftFX",
+  "effects": [
+    {
+      "id": "healing_aura",
+      "names": {
+        "zh-CN": "治愈光环",
+        "en": "Healing Aura"
+      },
+      "description": {
+        "zh-CN": "柔和的青色环形光点，适合治疗或辅助类技能。",
+        "en": "Soft cyan ring particles for healing or support effects."
+      },
+      "type": "ring",
+      "file": "healing_aura.json",
+      "sha1": "0ce4bb75e5f75ed5ba91678866fe34c9963db045",
+      "author": "xiaotang666",
+      "version": "1.0.0"
+    },
+    {
+      "id": "beam_bolt",
+      "names": {
+        "zh-CN": "奥术光束",
+        "en": "Arcane Beam"
+      },
+      "description": {
+        "zh-CN": "向前方延伸的青蓝色定向光束，适合施法或攻击特效。",
+        "en": "A cyan directional beam extending forward, suitable for casting or attack effects."
+      },
+      "type": "beam",
+      "file": "beam_bolt.json",
+      "sha1": "fb1754a46012cbf9fbc0a7d4074d735275e40f33",
+      "author": "xiaotang666",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "effectTemplatesPath": "templates/effects",
+  "updatedAt": "2026-12-05",
+  "groups": [
+    {
+      "id": "neoforge-1211",
+      "loader": "neoforge",
+      "displayName": "NeoForge 1.21.1",
+      "minecraftVersions": ["1.21.1"],
+      "versionRange": {
+        "min": "1.21.1",
+        "max": "1.21.1"
+      },
+      "templatePath": "templates/neoforge/neoforge-1211",
+      "commonTemplatePath": "templates/common",
+      "sourceSetPolicy": "single",
+      "clientIsolation": "dist-runtime-guard",
+      "deprecationStatus": "active",
+      "deprecationNote": "",
+      "toolchain": {
+        "java": 21,
+        "gradle": "9.2.1",
+        "gradleDistributionUrl": "https://mirrors.cloud.tencent.com/gradle/gradle-9.2.1-bin.zip",
+        "modDevGradle": "2.0.149",
+        "neoForge": "21.1.268",
+        "parchmentMinecraft": "1.21.1",
+        "parchmentMappings": "2024.11.17",
+        "loaderVersionRange": "[4,)",
+        "minecraftVersionRange": "[1.21.1,1.22)"
+      },
+      "mavenMirrors": [
+        {
+          "url": "https://1755624453.rsc.cdn77.org/releases",
+          "includeGroup": "net.neoforged",
+          "comment": "maven.neoforged.net 在同网络环境被 SNI 阻断时使用同源 CDN77 镜像"
+        }
+      ],
+      "apiProfile": {
+        "entityRegistration": "DeferredRegister.create(Registries.ENTITY_TYPE, MODID) + EntityType.Builder.build(String)",
+        "rendererRegistration": "EntityRenderersEvent.RegisterRenderers#registerEntityRenderer",
+        "rendererSignature": "render(T, float entityYaw, float partialTick, PoseStack, MultiBufferSource, int packedLight)",
+        "usesEntityRenderState": false,
+        "spawnApi": "EntityType#create(Level)",
+        "clientIsolation": "FMLEnvironment.dist == Dist.CLIENT 守卫 + 显式 modEventBus.addListener",
+        "vertexApi": "VertexConsumer#addVertex(PoseStack.Pose, float, float, float)"
+      },
+      "verification": {
+        "compiled": true,
+        "serverStarted": true,
+        "templateGeneratedProjectCompiled": true,
+        "templateGeneratedProjectServerStarted": true,
+        "clientVisuallyVerified": true,
+        "verifiedAt": "2026-12-04",
+        "referenceProject": "runtime/neoforge-1211",
+        "note": "gradlew build 通过；专用服务器 Done (1.338s)。模板生成工程同样编译通过并成功启动专用服务器（mod: HealingAura FX）。阶段5 起可用 scripts/verify-group.ps1 复现「生成 → clean build → runServer」全流程。客户端实测：专用服务器 + -PcraftfxQuickPlayServer 客户端进入世界，执行 /craftfx aura 后可见青色环形光点（截图 runtime/neoforge-1211/run/client/screenshots/2026-12-04_22.59.04.png）；服务端未加载客户端类，无渲染异常。跟随延迟修复：渲染器在 FOLLOW 模式改用客户端 owner 的插值位置作锚点（并绕过实体自身的同步周期），实测瞬移 6 格后光环立即环绕玩家、无拖尾；模板已同步修复并重新生成工程编译通过。 Beam（定向光束）验证（2026-12-05）：新增 IR type=beam（offset/yaw/pitch/length/width），经 templates/effects/beam 覆盖层生成 BeamBoltEntity/BeamBoltRenderer，矩阵链为 translate(offset)+rotateY(yaw)+rotateX(pitch)+rotateZ(roll)+scale(width,width,1)；生成 beam 工程后 gradlew clean build 通过，scripts/verify-group.ps1 -IrPath ir/examples/beam_bolt.json 专用服务器启动成功；工具端 Beam 表单与 Three.js 预览已通过浏览器验证（参数控件与画布渲染正常）。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "craftfx:healing_aura",
+  "type": "ring",
+  "params": {
+    "radius": 2.0,
+    "color": [0.2, 0.8, 1.0],
+    "density": 32,
+    "rotationSpeed": 0.02,
+    "particleScale": 0.18
+  },
+  "lifecycle": {
+    "mode": "follow",
+    "lifetime": 400
+  },
+  "compatibility": {
+    "neoforge": ["1.21.1"]
+  }
+}

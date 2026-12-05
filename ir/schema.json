@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CraftFX Effect IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "type", "params", "lifecycle", "compatibility"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+:[a-z0-9_./-]+$",
+      "description": "资源命名空间:路径，例如 mymod:healing_aura"
+    },
+    "type": {
+      "enum": ["ring", "beam"],
+      "description": "特效几何类型：ring=环形光点，beam=定向光束（矩阵变换输入）"
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 16.0,
+          "description": "ring：光环半径（方块）"
+        },
+        "color": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "description": "RGB，0..1"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256,
+          "description": "ring：环上光点数量；beam：沿光束的切片数量（1..128）"
+        },
+        "rotationSpeed": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.02,
+          "description": "ring：环每 tick 旋转弧度；beam：绕光束轴滚转速度"
+        },
+        "particleScale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.0,
+          "default": 0.18,
+          "description": "ring：单光点尺寸相对半径的比例"
+        },
+        "offset": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -16.0,
+            "maximum": 16.0
+          },
+          "description": "beam：光束起点相对实体的偏移（x, y, z）"
+        },
+        "yaw": {
+          "type": "number",
+          "minimum": -180.0,
+          "maximum": 180.0,
+          "description": "beam：偏航角（度），0 指向 +Z（南），正值转向 -X（西），与 Minecraft 视角 yaw 一致"
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": -90.0,
+          "maximum": 90.0,
+          "description": "beam：俯仰角（度），正值向下"
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 32.0,
+          "description": "beam：光束长度（方块）"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2.0,
+          "description": "beam：光束截面宽度（方块）"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "lifetime"],
+      "properties": {
+        "mode": {
+          "enum": ["follow", "burst"],
+          "description": "follow=跟随绑定实体，burst=定点播放"
+        },
+        "lifetime": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 12000,
+          "description": "总生命周期（tick）"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?(-[0-9.]+|\\+)?$"
+        }
+      },
+      "description": "加载器 -> 版本表达式列表，例如 1.21.1、1.21.2-1.21.8、1.21.9+"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "type": { "const": "ring" } },
+        "required": ["type"]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "required": ["radius", "color", "density"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "type": { "const": "beam" } },
+        "required": ["type"]
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "required": ["offset", "yaw", "pitch", "length", "width", "color", "density"]
+          }
+        }
+      }
+    }
+  ]
+}
