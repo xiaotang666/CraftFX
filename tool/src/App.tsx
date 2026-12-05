@@ -6,6 +6,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import { check } from "@tauri-apps/plugin-updater";
 import BeamPreview from "./BeamPreview";
 import RingPreview from "./RingPreview";
+import { Editor } from "@monaco-editor/react";
 import {
   checkJava21,
   generateEffect,
@@ -1286,7 +1287,25 @@ export default function App() {
               </div>
               {irError && <p className="hint warn-text">{irError}</p>}
               {irNotice && <p className="hint">{irNotice}</p>}
-              <pre>{JSON.stringify(irPreview, null, 2)}</pre>
+              <div className="ir-editor">
+                <Editor
+                  height="100%"
+                  language="json"
+                  theme="vs-dark"
+                  value={JSON.stringify(irPreview, null, 2)}
+                  options={{
+                    readOnly: true,
+                    minimap: { enabled: false },
+                    fontSize: 12,
+                    lineNumbers: "on",
+                    scrollBeyondLastLine: false,
+                    wordWrap: "on",
+                    automaticLayout: true,
+                    padding: { top: 8, bottom: 8 },
+                    renderLineHighlight: "none",
+                  }}
+                />
+              </div>
             </div>
 
             <div className="card result-card">

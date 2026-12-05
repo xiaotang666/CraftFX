@@ -763,6 +763,15 @@ input[type="range"] {
   flex: 1;
 }
 
+.ir-editor {
+  flex: 1;
+  min-height: 120px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 48, 68, 0.6);
+  border-radius: 10px;
+  background: rgba(6, 10, 16, 0.6);
+}
+
 .ir-actions {
   display: flex;
   gap: 8px;
