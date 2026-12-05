@@ -86,26 +86,6 @@ cd tool/src-tauri
 cargo test
 ```
 
-模板端到端验证（生成 → 编译 → 启动专用服务器）：
-
-```powershell
-.\scripts\verify-group.ps1 -IrPath ir/examples/beam_bolt.json
-```
-
-## 打包与发布
-
-```powershell
-# 仅构建安装包
-.\scripts\package-exe.ps1
-
-# 构建、签名、整理发布资产并生成更新文件
-.\scripts\release.ps1 -Version 0.1.0 -Notes "CraftFX v0.1.0"
-```
-
-- 签名私钥放在项目根的 `.keys/craftfx.key`，密码可放在 `.keys/craftfx.key.pw-bak` 或环境变量 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`。
-- `.keys/`、`*.key`、`*.pem`、`.env` 已被 `.gitignore` 排除，不会进入仓库。
-- 发布资产（安装包、便携版、更新清单）输出到仓库同级的 `CraftFX-Assets`，不随源码提交。
-
 ## 目录结构
 
 ```text
@@ -114,18 +94,12 @@ CraftFX/
 ├─ generator/               Rust 生成器 crate
 ├─ ir/                      IR JSON Schema 与示例
 ├─ runtime/neoforge-1211/   参考验证工程
-├─ scripts/                 打包、发布与模板验证脚本
+├─ scripts/                 开发辅助脚本
 ├─ templates/               工程模板（common / neoforge / effects）
 ├─ tool/                    Tauri 工具（React 前端 + Rust 后端）
 ├─ version-groups.json      版本分组与工具链配置
 └─ LICENSE
 ```
-
-## 安全说明
-
-- 仓库不包含私钥、GitHub PAT 或环境变量文件。
-- `craftfx.key.pub` 是可以分发的公钥，用于校验更新签名；私钥 `craftfx.key` 仅保存在本地。
-- 请勿使用 `git add -f` 强制提交被忽略的密钥文件。
 
 ## 许可
 
