@@ -11,8 +11,9 @@
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $tool = Join-Path $root "tool"
-$assetDir = Join-Path $root "CraftFX-Assets"
-$keysDir = Join-Path $root ".keys"
+$parent = Split-Path $root -Parent
+$assetDir = Join-Path $parent "CraftFX-Assets"
+$keysDir = Join-Path $parent ".keys"
 New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
 
 $confPath = Join-Path $tool "src-tauri\tauri.conf.json"
@@ -105,7 +106,7 @@ if ($Portable) {
 }
 
 if (Test-Path $usagePath) {
-  [System.IO.File]::Copy($usagePath, (Join-Path $assetDir "使用说明.txt"), $true)
+  [System.IO.File]::Copy($usagePath, (Join-Path $assetDir "USAGE.txt"), $true)
 }
 
 Write-Host "== 生成 update.json ==" -ForegroundColor Cyan
@@ -157,9 +158,16 @@ try {
   $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases" -Headers $headers -Method Post -ContentType "application/json" -Body $body
 }
 
-$uploadNames = @($setupName, "$setupName.sig", "update.json", "使用说明.txt")
+$uploadNames = @($setupName, "$setupName.sig", "update.json", "USAGE.txt")
 if ($Portable) {
   $uploadNames += "$portableName.zip"
+}
+
+foreach ($name in $uploadNames) {
+  $existing = $release.assets | Where-Object { $_.name -eq $name }
+  if ($existing) {
+    Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/assets/$($existing.id)" -Headers $headers -Method Delete | Out-Null
+  }
 }
 
 foreach ($name in $uploadNames) {
