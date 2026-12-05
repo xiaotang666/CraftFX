@@ -123,7 +123,10 @@ export default function App() {
   useEffect(() => {
     loadGroups()
       .then((file) => applyGroups(file.groups))
-      .catch((e) => patch({ error: String(e) }));
+      .catch((e) => {
+        // 浏览器预览没有 Tauri 后端，忽略分组加载失败
+        if ("__TAURI_INTERNALS__" in window) patch({ error: String(e) });
+      });
     // 只加载一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

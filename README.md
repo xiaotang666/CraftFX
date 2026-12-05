@@ -2,6 +2,10 @@
 
 面向 Minecraft NeoForge 1.21.1 的可视化特效制作工具。在图形界面中调节环形光点与定向光束的参数，实时预览效果，一键生成可编译的 Mod 工程或 Java 源码片段。
 
+## 界面预览
+
+![CraftFX 主界面](docs/images/overview.png)
+
 ## 功能特性
 
 - **两种特效类型**
