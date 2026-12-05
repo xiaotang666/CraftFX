@@ -32,3 +32,6 @@ _tmp/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# 本地决策记录（不发布）
+决策.txt

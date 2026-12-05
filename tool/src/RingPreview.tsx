@@ -60,8 +60,8 @@ export default function RingPreview(props: RingPreviewProps) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, (host.clientWidth || 1) / (host.clientHeight || 1), 0.1, 120);
-    camera.position.set(0, 2.7, 4.9);
-    camera.lookAt(0, 0.35, 0);
+    camera.position.set(0, 6.1, 3.5);
+    camera.lookAt(0, 0.2, 0);
 
     const grid = new THREE.GridHelper(12, 24, 0x2a3f58, 0x16212e);
     const gridMaterial = grid.material as THREE.Material;
@@ -176,10 +176,10 @@ export default function RingPreview(props: RingPreviewProps) {
     runtime.points = points;
     runtime.root.add(points);
 
-    // 半径较大时拉远相机，避免光环超出视野
-    const distance = Math.max(4.9, props.radius * 2.15);
-    runtime.camera.position.set(0, distance * 0.55, distance);
-    runtime.camera.lookAt(0, 0.3, 0);
+    // 半径较大时拉远相机，避免光环超出视野；俯视角度让水平光环保持清晰的平躺观感
+    const distance = Math.max(6.4, props.radius * 3.2);
+    runtime.camera.position.set(0, distance * 0.95, distance * 0.55);
+    runtime.camera.lookAt(0, 0.2, 0);
   }, [props.radius, props.color, props.density, props.particleScale]);
 
   // 动画相关参数无需重建几何
